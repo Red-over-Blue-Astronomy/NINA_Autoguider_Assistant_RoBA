@@ -83,11 +83,12 @@
                     MinWidth="300"
                     Margin="5,0,0,0"
                     VerticalAlignment="Center"
+                    PreviewMouseLeftButtonUp="MetaGuideBox_Click"
                     Text="{Binding MetaGuideLocation, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
             </Grid>
             <TextBlock
                 Margin="0,5,0,0"
-                Text="Leave empty and the plugin looks for MetaGuide by itself."
+                Text="Click the box to find MetaGuide.exe. Leave it empty and the plugin looks for MetaGuide by itself."
                 TextWrapping="Wrap" />
             <TextBlock
                 Margin="0,3,0,0"

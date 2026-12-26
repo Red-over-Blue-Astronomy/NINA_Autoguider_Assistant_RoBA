@@ -109,6 +109,64 @@ namespace AutoguiderAssistant {
             }
         }
 
+        // Clicking the location box on the options page: a file window opens at the most likely folder,
+        // and the user clicks through to MetaGuide.exe like in any other open window.
+        public void BrowseForMetaGuide() {
+            try {
+                var dialog = new OpenFileDialog {
+                    Title = "Find MetaGuide.exe",
+                    Filter = "MetaGuide|MetaGuide.exe|Programs (*.exe)|*.exe|All files (*.*)|*.*",
+                    CheckFileExists = true,
+                    FileName = ""
+                };
+                string folder = MostLikelyMetaGuideFolder();
+                if (!string.IsNullOrEmpty(folder)) {
+                    dialog.InitialDirectory = folder;
+                }
+                if (dialog.ShowDialog() == true) {
+                    MetaGuideLocation = dialog.FileName;
+                }
+            } catch (Exception ex) {
+                Logger.Warning("Autoguider Assistant: could not open the file window: " + ex.Message);
+            }
+        }
+
+        // Where the file window starts: the folder of the MetaGuide already found or entered, else
+        // MetaGuide's usual folder, else Program Files
+        private string MostLikelyMetaGuideFolder() {
+            string found = FindMetaGuide();
+            if (found != null) {
+                return Path.GetDirectoryName(found);
+            }
+
+            string entered = (MetaGuideLocation ?? "").Trim().Trim('"');
+            if (entered.Length > 0) {
+                string dir = Directory.Exists(entered) ? entered : Path.GetDirectoryName(entered);
+                if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir)) {
+                    return dir;
+                }
+            }
+
+            var folderTypes = new[] { Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.ProgramFiles };
+            foreach (var folderType in folderTypes) {
+                string programFiles = Environment.GetFolderPath(folderType);
+                if (string.IsNullOrEmpty(programFiles)) {
+                    continue;
+                }
+                string usual = Path.Combine(programFiles, "MetaGuide");
+                if (Directory.Exists(usual)) {
+                    return usual;
+                }
+            }
+            foreach (var folderType in folderTypes) {
+                string programFiles = Environment.GetFolderPath(folderType);
+                if (!string.IsNullOrEmpty(programFiles) && Directory.Exists(programFiles)) {
+                    return programFiles;
+                }
+            }
+            return null;
+        }
+
         // A different NINA profile has been loaded: the page shows that profile's switches
         private void OnProfileChanged(object sender, EventArgs e) {
             RaisePropertyChanged(nameof(OpenMetaGuideAtLaunch));

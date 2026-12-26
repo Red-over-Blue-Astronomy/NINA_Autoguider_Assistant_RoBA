@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0.2
+
+- Clicking the MetaGuide.exe location box on the options page now opens a file window at the most likely folder, so MetaGuide.exe can be picked by clicking.
+
 ## 1.0.0.1
 
 - Each of the three switches on the options page now has its name written beside it.

@@ -8,8 +8,8 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("Red over Blue Astronomy")]
 [assembly: AssemblyProduct("Autoguider Assistant")]
 [assembly: AssemblyCopyright("Copyright 2026 Red over Blue Astronomy")]
-[assembly: AssemblyVersion("1.0.0.1")]
-[assembly: AssemblyFileVersion("1.0.0.1")]
+[assembly: AssemblyVersion("1.0.0.2")]
+[assembly: AssemblyFileVersion("1.0.0.2")]
 
 // Oldest NINA this plugin accepts.
 [assembly: AssemblyMetadata("MinimumApplicationVersion", "3.0.0.2001")]
@@ -25,7 +25,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyMetadata("Tags", "Guiding,PHD2,MetaGuide,Autoguider")]
 [assembly: AssemblyMetadata("LongDescription", @"Three switches on this plugin's options page, saved separately for each NINA profile. All three are off until you turn them on.
 
-Open MetaGuide when NINA starts: NINA can not open MetaGuide by itself, so the plugin does it. If MetaGuide is already running, nothing is opened. The plugin finds MetaGuide.exe on its own; if it can not, enter its location on the options page.
+Open MetaGuide when NINA starts: NINA can not open MetaGuide by itself, so the plugin does it. If MetaGuide is already running, nothing is opened. The plugin finds MetaGuide.exe on its own; if it can not, click the location box on the options page and pick it.
 
 Close MetaGuide when NINA closes, and Close PHD2 when NINA closes: the program's window is asked to close, like clicking the X. NINA already opens PHD2 by itself, so there is no switch to open it.
 
