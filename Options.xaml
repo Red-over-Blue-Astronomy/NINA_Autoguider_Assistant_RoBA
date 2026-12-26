@@ -10,18 +10,59 @@
             HorizontalAlignment="Left"
             Orientation="Vertical">
 
-            <CheckBox
-                Margin="0,0,0,6"
-                Content="Open MetaGuide when NINA starts"
-                IsChecked="{Binding OpenMetaGuideAtLaunch, Mode=TwoWay}" />
-            <CheckBox
-                Margin="0,0,0,6"
-                Content="Close MetaGuide when NINA closes"
-                IsChecked="{Binding CloseMetaGuideAtClose, Mode=TwoWay}" />
-            <CheckBox
-                Margin="0,0,0,6"
-                Content="Close PHD2 when NINA closes"
-                IsChecked="{Binding ClosePhd2AtClose, Mode=TwoWay}" />
+            <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="0,4,10,4"
+                    VerticalAlignment="Center"
+                    Text="Open MetaGuide when NINA starts" />
+                <CheckBox
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="0,4,0,4"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    IsChecked="{Binding OpenMetaGuideAtLaunch, Mode=TwoWay}" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="0,4,10,4"
+                    VerticalAlignment="Center"
+                    Text="Close MetaGuide when NINA closes" />
+                <CheckBox
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="0,4,0,4"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    IsChecked="{Binding CloseMetaGuideAtClose, Mode=TwoWay}" />
+
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Margin="0,4,10,4"
+                    VerticalAlignment="Center"
+                    Text="Close PHD2 when NINA closes" />
+                <CheckBox
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="0,4,0,4"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    IsChecked="{Binding ClosePhd2AtClose, Mode=TwoWay}" />
+            </Grid>
 
             <TextBlock
                 Margin="0,6,0,0"

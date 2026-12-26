@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0.1
+
+- Each of the three switches on the options page now has its name written beside it.
+
 ## 1.0.0.0
 
 - First release. Replaces the Disconnect plugin with a new outline of three switches on the plugin's options page (Options, Plugins, Autoguider Assistant). They are saved separately for each NINA profile and are all off until turned on.

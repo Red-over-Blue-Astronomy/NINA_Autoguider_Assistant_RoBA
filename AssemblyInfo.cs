@@ -8,8 +8,8 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("Red over Blue Astronomy")]
 [assembly: AssemblyProduct("Autoguider Assistant")]
 [assembly: AssemblyCopyright("Copyright 2026 Red over Blue Astronomy")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.0.1")]
+[assembly: AssemblyFileVersion("1.0.0.1")]
 
 // Oldest NINA this plugin accepts.
 [assembly: AssemblyMetadata("MinimumApplicationVersion", "3.0.0.2001")]
