@@ -1,0 +1,57 @@
+<ResourceDictionary
+    x:Class="AutoguiderAssistant.Options"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- The key is the plugin name (AssemblyTitle) followed by _Options -->
+    <DataTemplate x:Key="Autoguider Assistant_Options">
+        <StackPanel
+            MaxWidth="720"
+            HorizontalAlignment="Left"
+            Orientation="Vertical">
+
+            <CheckBox
+                Margin="0,0,0,6"
+                Content="Open MetaGuide when NINA starts"
+                IsChecked="{Binding OpenMetaGuideAtLaunch, Mode=TwoWay}" />
+            <CheckBox
+                Margin="0,0,0,6"
+                Content="Close MetaGuide when NINA closes"
+                IsChecked="{Binding CloseMetaGuideAtClose, Mode=TwoWay}" />
+            <CheckBox
+                Margin="0,0,0,6"
+                Content="Close PHD2 when NINA closes"
+                IsChecked="{Binding ClosePhd2AtClose, Mode=TwoWay}" />
+
+            <TextBlock
+                Margin="0,6,0,0"
+                Text="The close switches only close a copy of MetaGuide or PHD2 that NINA itself opened. A copy you opened yourself, or that was already open before NINA, is never closed. NINA already opens PHD2 on its own, so there is no switch to open it."
+                TextWrapping="Wrap" />
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Text="MetaGuide.exe location" />
+                <TextBox
+                    Grid.Column="1"
+                    MinWidth="300"
+                    Margin="5,0,0,0"
+                    VerticalAlignment="Center"
+                    Text="{Binding MetaGuideLocation, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+            </Grid>
+            <TextBlock
+                Margin="0,5,0,0"
+                Text="Leave empty and the plugin looks for MetaGuide by itself."
+                TextWrapping="Wrap" />
+            <TextBlock
+                Margin="0,3,0,0"
+                Text="{Binding MetaGuideStatus}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>
