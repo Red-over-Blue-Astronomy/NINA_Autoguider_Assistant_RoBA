@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0.3
+
+- The oldest NINA version is now 3.2.0.9001, the NINA 3.2 release the plugin is built against (.NET 8). It was wrongly set to 3.0.0.2001.
+- Closing MetaGuide: if the start time of the MetaGuide that NINA opened could not be read, the copy is now only closed when NINA is its parent and it started after NINA did. Before, a MetaGuide opened by hand that got the same process number could have been closed.
+
 ## 1.0.0.2
 
 - Clicking the MetaGuide.exe location box on the options page now opens a file window at the most likely folder, so MetaGuide.exe can be picked by clicking.

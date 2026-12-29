@@ -420,10 +420,12 @@ namespace AutoguiderAssistant {
         }
 
         private bool OpenedByThisNina(Process candidate, DateTime ninaStart, int launchedId, DateTime? launchedStart) {
-            if (launchedId != 0 && candidate.Id == launchedId) {
+            if (launchedId != 0 && candidate.Id == launchedId && launchedStart.HasValue && candidate.StartTime == launchedStart.Value) {
                 // The copy this plugin started. A different start time means the id was reused by another program.
-                return launchedStart == null || candidate.StartTime == launchedStart.Value;
+                return true;
             }
+            // Not proven by the start time (for example the start time could not be read when MetaGuide was opened,
+            // or the id was reused): it is only closed if NINA is its parent and it started after NINA did.
             int parentId = ProcessTools.GetParentProcessId(candidate.Id);
             return parentId == ownProcessId && candidate.StartTime >= ninaStart;
         }

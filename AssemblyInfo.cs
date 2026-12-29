@@ -8,11 +8,11 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("Red over Blue Astronomy")]
 [assembly: AssemblyProduct("Autoguider Assistant")]
 [assembly: AssemblyCopyright("Copyright 2026 Red over Blue Astronomy")]
-[assembly: AssemblyVersion("1.0.0.2")]
-[assembly: AssemblyFileVersion("1.0.0.2")]
+[assembly: AssemblyVersion("1.0.0.3")]
+[assembly: AssemblyFileVersion("1.0.0.3")]
 
-// Oldest NINA this plugin accepts.
-[assembly: AssemblyMetadata("MinimumApplicationVersion", "3.0.0.2001")]
+// Oldest NINA this plugin accepts: the NINA 3.2 release it is built against (.NET 8, NINA.Plugin 3.2.0.9001).
+[assembly: AssemblyMetadata("MinimumApplicationVersion", "3.2.0.9001")]
 [assembly: AssemblyMetadata("Homepage", "https://github.com/Red-over-Blue-Astronomy/NINA_Autoguider_Assistant_RoBA")]
 [assembly: AssemblyMetadata("License", "MPL-2.0")]
 [assembly: AssemblyMetadata("LicenseURL", "https://www.mozilla.org/en-US/MPL/2.0/")]
